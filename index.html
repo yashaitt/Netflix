@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix India – Watch Shows Online, Watch Movies Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/Netflix_Symbol_RGB.png">
+</head>
+<body>
+
+    <!-- ========== HERO SECTION (background image scoped here) ========== -->
+    <div class="hero-section">
+
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <div class="navbar-left">
+                <img src="images/Netflix_Logo_RGB.png" class="imgg" alt="Netflix">
+            </div>
+            <div class="navbar-right">
+                <select class="sele">
+                    <option>English</option>
+                    <option>हिंदी</option>
+                </select>
+                <a href="" class="SignIn">Sign In</a>
+            </div>
+        </div>
+
+        <!-- HERO TEXT -->
+        <div class="text">
+            <div class="unlimated">Unlimited movies, shows, and more</div>
+            <div class="sta">Starts at ₹149. Cancel at any time.</div>
+            <div class="ready">Ready to watch? Enter your email to create or restart your membership.</div>
+            <div class="ro">
+                <input class="input" type="email" placeholder="Email Address">
+                <a href="" class="AA">Get Started &gt;</a>
+            </div>
+        </div>
+
+        <!-- WAVE — bottom edge of hero, no gap -->
+        <svg class="hero-wave" viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%"   style="stop-color:#b81ecd; stop-opacity:0.2"/>
+                    <stop offset="50%"  style="stop-color:#E50914; stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#b81ecd; stop-opacity:0.2"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,50 Q720,0 1440,50 Q720,15 0,50 Z" fill="url(#waveGrad)"/>
+        </svg>
+
+    </div>
+    <!-- ========== END HERO SECTION ========== -->
+
+    <div class="glow"></div>
+
+    <!-- ========== TRENDING ========== -->
+    <div class="Trend">Trending Now</div>
+
+    <div class="Poster trending-row">
+        <div class="poster-track" id="trendingTrack">
+            <div class="poster-card" style="background-image:url('images/poster1.jpg')"><span class="rank-num">1</span></div>
+          <div class="poster-card" style="background-image:url('images/poster2.jpg')"><span class="rank-num">2</span></div>
+             <div class="poster-card" style="background-image:url('images/poster3.jpg')"><span class="rank-num">3</span></div>
+            <div class="poster-card" style="background-image:url('images/poster4.jpg')"><span class="rank-num">4</span></div>
+            <div class="poster-card" style="background-image:url('images/poster5.jpg')"><span class="rank-num">5</span></div>
+            <div class="poster-card" style="background-image:url('images/poster6.jpg')"><span class="rank-num">6</span></div>
+            <div class="poster-card" style="background-image:url('images/poster7.jpg')"><span class="rank-num">7</span></div>
+            <div class="poster-card" style="background-image:url('images/poster8.jpg')"><span class="rank-num">8</span></div>
+        </div>
+        <button class="row-btn row-btn-left"  onclick="scrollRow('trendingTrack', -1)">&#10094;</button>
+        <button class="row-btn row-btn-right" onclick="scrollRow('trendingTrack',  1)">&#10095;</button>
+    </div>
+
+    <!-- FEATURE SECTIONS  -->
+
+    <section class="feature-section">
+        <div class="feature-text">
+            <h2>Enjoy on your TV.</h2>
+            <p>Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</p>
+        </div>
+        <div class="feature-img">
+
+            <img src="images/tv.png" alt="TV">
+            
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="feature-section reverse">
+        <div class="feature-img center-img">
+            <img src="images/mobile-0819.jpg" alt="Mobile Download" class="mobile-img">
+            
+        </div>
+        <div class="feature-text">
+            <h2>Download your shows to watch offline.</h2>
+            <p>Save your favourites easily and always have something to watch.</p>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="feature-section">
+        <div class="feature-text">
+            <h2>Watch everywhere.</h2>
+            <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+        </div>
+        <div class="feature-img">
+            <img src="images/globe.png" alt="Devices">
+            
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="feature-section reverse">
+        <div class="feature-img">
+            <img src="images/inclusion.gif" alt="Kids">
+        </div>
+        <div class="feature-text">
+            <h2>Create profiles for kids.</h2>
+            <p>Send kids on adventures with their favourite characters in a space made just for them — free with your membership.</p>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ========== FAQ ========== -->
+    <section class="faq-section">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+
+        <div class="faq-list" id="faqList">
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFAQ(this)">What is Netflix? <span>+</span></button>
+                <div class="faq-a">
+                    <p>Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries, and more on thousands of internet-connected devices. You can watch as much as you want, whenever you want – all for one low monthly price. There's always something new to discover and new TV shows and movies are added every week!</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFAQ(this)">How much does Netflix cost? <span>+</span></button>
+                <div class="faq-a">
+                    <p>Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month. No extra costs, no contracts.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFAQ(this)">Where can I watch? <span>+</span></button>
+                <div class="faq-a">
+                    <p>Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app, including smart TVs, smartphones, tablets, streaming media players and game consoles.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFAQ(this)">How do I cancel? <span>+</span></button>
+                <div class="faq-a">
+                    <p>Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks. There are no cancellation fees – start or stop your account at any time.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFAQ(this)">What can I watch on Netflix? <span>+</span></button>
+                <div class="faq-a">
+                    <p>Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFAQ(this)">Is Netflix good for kids? <span>+</span></button>
+                <div class="faq-a">
+                    <p>The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and movies in their own space. Kids profiles come with PIN-protected parental controls that let you restrict the maturity rating of content kids can watch and block specific titles you don't want kids to see.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-cta">
+            <p>Ready to watch? Enter your email to create or restart your membership.</p>
+            <div class="ro">
+                <input class="input" type="email" placeholder="Email Address">
+                <a href="" class="AA">Get Started &gt;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <p class="footer-contact">Questions? <a href="tel:0008009190730">Call 000-800-919-1730</a></p>
+        <div class="footer-links">
+            <a href="#">FAQ</a>
+            <a href="#">Help Centre</a>
+            <a href="#">Account</a>
+            <a href="#">Media Centre</a>
+            <a href="#">Investor Relations</a>
+            <a href="#">Jobs</a>
+            <a href="#">Ways to Watch</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy</a>
+            <a href="#">Cookie Preferences</a>
+            <a href="#">Corporate Information</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Speed Test</a>
+            <a href="#">Legal Notices</a>
+            <a href="#">Only on Netflix</a>
+        </div>
+        <div class="footer-lang">
+            <select class="sele footer-sele">
+                <option>English</option>
+                <option>हिंदी</option>
+            </select>
+        </div>
+        <p class="footer-copy">Netflix India</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

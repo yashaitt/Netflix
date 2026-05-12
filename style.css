@@ -1,0 +1,774 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "NetflixSans-Th";
+    src: url(fonts/NetflixSans-Th.ttf) format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: "NetflixSans-md";
+    src: url(fonts/NetflixSans-Md.ttf) format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: "NetflixSans-Bd";
+    src: url(fonts/NetflixSans-Bd.ttf) format("truetype");
+    font-style: normal;
+    font-weight: normal;
+}
+
+/* ── Body is always black — hero section carries the image ── */
+body {
+    background-color: black;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   HERO SECTION  — background image lives here, ends at wave
+   ============================================================ */
+.hero-section {
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.55) 0%,
+            rgba(0,0,0,0.25) 40%,
+            rgba(0,0,0,0.80) 82%,
+            rgba(0,0,0,1)    100%
+        ),
+        url(images/bg.jpg);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4em 5em;
+    animation-name: Loading-Ani;
+    animation-duration: 2s;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.imgg {
+    height: 2rem;
+    width: auto;
+    animation-name: Loading-Ani;
+    animation-duration: 2s;
+}
+
+.sele {
+    height: 2.3em;
+    width: 7em;
+    background-color: transparent;
+    color: white;
+    font-family: "NetflixSans-Md", sans-serif;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.5);
+    padding-left: 0.6em;
+    padding-right: 0.4em;
+    animation-name: Loading-Ani;
+    animation-duration: 2s;
+    cursor: pointer;
+}
+
+.SignIn {
+    height: 2em;
+    width: 5em;
+    background-color: rgb(229, 9, 20);
+    text-decoration: none;
+    color: white;
+    font-family: "NetflixSans-md", sans-serif;
+    font-size: 0.9em;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    animation-name: Loading-Ani;
+    animation-duration: 2s;
+    white-space: nowrap;
+}
+
+option {
+    color: black;
+}
+
+/* ── HERO TEXT ── */
+.text {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    flex: 1;
+    min-height: 78vh;
+    padding: 2em 1em 3em;
+    animation-name: Loading-ani;
+    animation-duration: 2s;
+}
+
+.unlimated {
+    font-family: "NetflixSans-Bd", sans-serif;
+    max-width: 40vw;
+    font-size: 3.4em;
+    align-self: center;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 0.3em;
+    line-height: 1.15;
+}
+
+.sta {
+    justify-self: center;
+    align-self: center;
+    font-size: 1.1em;
+    margin-bottom: 1.5em;
+    font-family: "NetflixSans-Md", sans-serif;
+}
+
+.ready {
+    align-self: center;
+    font-weight: 700;
+    font-family: "NetflixSans-Th", sans-serif;
+    text-align: center;
+    max-width: 600px;
+    padding: 0 1em;
+}
+
+.ro {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin-top: 1em;
+}
+
+.input {
+    width: 25em;
+    height: 4em;
+    align-self: center;
+    background-color: rgba(22, 22, 22, 0.7);
+    padding-left: 1em;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.6);
+    color: white;
+    font-size: 1em;
+}
+
+.AA {
+    width: 8em;
+    height: 4em;
+    display: flex;
+    text-decoration: none;
+    color: white;
+    background-color: rgb(229, 9, 20);
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    font-family: "NetflixSans-Md", sans-serif;
+    font-size: 1.2em;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+input::placeholder {
+    font-family: "NetflixSans-Md", sans-serif;
+    color: rgba(255,255,255,0.7);
+}
+
+/* ── WAVE SVG — sits at bottom of hero, no gap ── */
+.hero-wave {
+    display: block;
+    /* gradient merges into the bg gradient above */
+    background: linear-gradient(transparent, black);
+    margin-bottom: -2px; /* seal any sub-pixel gap */
+}
+
+/* ── GLOW (right after wave, on black) ── */
+.glow {
+    height: 5em;
+    background: radial-gradient(ellipse at top, rgba(0, 60, 255, 0.35), black 60%);
+    background-color: black;
+    margin-top: -1px;
+}
+
+/* ── TRENDING ── */
+.Trend {
+    color: white;
+    font-family: "NetflixSans-Md", sans-serif;
+    font-size: 1.5em;
+    margin-left: 4em;
+    margin-top: -0.5em;
+    margin-bottom: 0.4em;
+}
+
+/* ============================================================
+   TRENDING ROW
+   ============================================================ */
+.trending-row {
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 0.5em 4em 2em 4em;
+    background-color: black;
+    scrollbar-width: none;
+}
+
+.trending-row::-webkit-scrollbar {
+    display: none;
+}
+
+.poster-track {
+    display: flex;
+    gap: 2em;
+    padding: 1em 2em;
+    width: max-content;
+}
+
+.poster-card {
+    position: relative;
+    min-width: 160px;
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #333;
+}
+
+.poster-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+    z-index: 2;
+}
+
+.rank-num {
+    position: absolute;
+    bottom: -10px;
+    left: -18px;
+    font-size: 5.5em;
+    font-family: "NetflixSans-Bd", sans-serif;
+    font-weight: 900;
+    color: black;
+    -webkit-text-stroke: 3px #888;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+}
+
+.row-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    font-size: 1.8em;
+    padding: 0.35em 0.55em;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.row-btn:hover { background: rgba(229,9,20,0.85); }
+.row-btn-left  { left: 0; }
+.row-btn-right { right: 0; }
+
+/* ============================================================
+   SECTION DIVIDER
+   ============================================================ */
+.section-divider {
+    height: 8px;
+    background-color: #222;
+}
+
+/* ============================================================
+   FEATURE SECTIONS
+   ============================================================ */
+.feature-section {
+    background-color: black;
+    color: white;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5em 8em;
+    gap: 3em;
+    overflow: hidden;
+}
+
+.feature-section.reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-text {
+    flex: 1;
+    max-width: 45%;
+}
+
+.feature-text h2 {
+    font-family: "NetflixSans-Bd", sans-serif;
+    font-size: 2.8em;
+    font-weight: 900;
+    margin-bottom: 0.4em;
+    line-height: 1.1;
+}
+
+.feature-text p {
+    font-family: "NetflixSans-Md", sans-serif;
+    font-size: 1.25em;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+}
+
+.feature-img {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 50%;
+}
+
+.feature-img img {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+/* TV video overlay */
+.tv-video-wrap {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 73%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.tv-video-wrap video { width: 100%; }
+
+/* Mobile / download box */
+.mobile-img { max-width: 280px; }
+
+.download-box {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    border: 2px solid #444;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.6em 1em;
+    width: 240px;
+    z-index: 5;
+}
+
+.boxshot {
+    width: 40px;
+    height: 55px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.download-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.dw-title {
+    font-family: "NetflixSans-Md", sans-serif;
+    font-size: 0.85em;
+    color: white;
+}
+
+.dw-status {
+    font-family: "NetflixSans-Md", sans-serif;
+    font-size: 0.75em;
+    color: #0071eb;
+}
+
+.download-gif img { width: 36px; }
+
+/* Devices video overlay */
+.devices-video-wrap {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    z-index: 1;
+}
+
+.devices-video-wrap video { width: 100%; }
+.center-img { justify-content: center; }
+
+/* ============================================================
+   FAQ SECTION
+   ============================================================ */
+.faq-section {
+    background-color: black;
+    color: white;
+    padding: 5em 8em;
+    text-align: center;
+}
+
+.faq-title {
+    font-family: "NetflixSans-Bd", sans-serif;
+    font-size: 2.8em;
+    font-weight: 900;
+    margin-bottom: 1em;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto 3em auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.faq-item {
+    background-color: #2d2d2d;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.faq-q {
+    width: 100%;
+    background: #2d2d2d;
+    color: white;
+    border: none;
+    padding: 1.2em 1.5em;
+    font-family: "NetflixSans-Md", sans-serif;
+    font-size: 1.2em;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.faq-q:hover { background: #404040; }
+
+.faq-q span {
+    font-size: 1.5em;
+    transition: transform 0.3s;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.faq-q.open span { transform: rotate(45deg); }
+
+.faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.faq-a.open { max-height: 300px; }
+
+.faq-a p {
+    font-family: "NetflixSans-Th", sans-serif;
+    font-size: 1.1em;
+    line-height: 1.6;
+    padding: 1.2em 1.5em;
+    border-top: 2px solid #555;
+    text-align: left;
+}
+
+.faq-cta { color: white; margin-top: 2em; }
+
+.faq-cta p {
+    font-family: "NetflixSans-Th", sans-serif;
+    font-size: 1.1em;
+    margin-bottom: 0.5em;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+    background-color: black;
+    color: rgba(255,255,255,0.55);
+    padding: 3em 8em 2em 8em;
+    border-top: 1px solid #333;
+}
+
+.footer-contact {
+    font-family: "NetflixSans-Th", sans-serif;
+    font-size: 1em;
+    margin-bottom: 1.5em;
+}
+
+.footer-contact a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: underline;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6em 0;
+    margin-bottom: 1.5em;
+    max-width: 700px;
+}
+
+.footer-links a {
+    font-family: "NetflixSans-Th", sans-serif;
+    font-size: 0.85em;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+}
+
+.footer-links a:hover { text-decoration: underline; }
+
+.footer-lang { margin-bottom: 1em; }
+
+.footer-sele {
+    margin-left: 0;
+    border: 1px solid rgba(255,255,255,0.4);
+    font-size: 0.9em;
+    width: 9em;
+}
+
+.footer-copy {
+    font-family: "NetflixSans-Th", sans-serif;
+    font-size: 0.85em;
+    margin-top: 0.5em;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes Loading-ani {
+    from { transform: translateY(3em); opacity: 0; }
+    to   { transform: translateY(0);   opacity: 1; }
+}
+
+@keyframes Loading-Ani {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.SignIn:hover {
+    animation: Hover-ani 0.3s linear forwards;
+}
+
+@keyframes Hover-ani {
+    from { transform: scale(1); }
+    to   { transform: scale(1.1); }
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET  (max 1024px)
+   ============================================================ */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 1.2em 3em;
+    }
+
+    .text { min-height: 70vh; }
+
+    .unlimated {
+        font-size: 2.6em;
+        max-width: 70vw;
+    }
+
+    .feature-section {
+        padding: 4em 4em;
+        gap: 2em;
+    }
+
+    .feature-text h2  { font-size: 2.2em; }
+    .feature-text p   { font-size: 1.1em; }
+
+    .faq-section { padding: 4em 4em; }
+    .footer      { padding: 3em 4em 2em 4em; }
+    .Trend       { margin-left: 3em; }
+    .trending-row{ margin: 0.5em 2em 2em 2em; }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE  (max 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Navbar */
+    .navbar {
+        padding: 1em 1.5em;
+    }
+
+    .imgg {
+        height: 1.5rem;
+    }
+
+    .sele {
+        width: 6em;
+        font-size: 0.85em;
+    }
+
+    .SignIn {
+        width: 4.5em;
+        font-size: 0.8em;
+    }
+
+    /* Hero */
+    .text {
+        min-height: 65vh;
+        padding: 2em 1em 2.5em;
+    }
+
+    .unlimated {
+        font-size: 1.9em;
+        max-width: 90vw;
+    }
+
+    .sta {
+        font-size: 1em;
+        text-align: center;
+        padding: 0 1em;
+    }
+
+    .ready {
+        font-size: 0.9em;
+        padding: 0 1.5em;
+        text-align: center;
+    }
+
+    .ro {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6em;
+    }
+
+    .input {
+        width: 88vw;
+        max-width: 380px;
+    }
+
+    .AA {
+        width: 88vw;
+        max-width: 380px;
+        font-size: 1em;
+        height: 3.5em;
+    }
+
+    /* Trending */
+    .Trend {
+        font-size: 1.2em;
+        margin-left: 1.5em;
+    }
+
+    .trending-row {
+        margin: 0.5em 1em 2em 1em;
+    }
+
+    .poster-card {
+        min-width: 130px;
+        height: 190px;
+    }
+
+    .rank-num {
+        font-size: 4.2em;
+        left: -14px;
+    }
+
+    /* Feature sections — stack vertically */
+    .feature-section,
+    .feature-section.reverse {
+        flex-direction: column;
+        padding: 3em 2em;
+        gap: 2em;
+        text-align: center;
+    }
+
+    .feature-text { max-width: 100%; }
+    .feature-img  { max-width: 100%; width: 100%; }
+
+    .feature-text h2 { font-size: 1.9em; }
+    .feature-text p  { font-size: 1em; }
+
+    .download-box {
+        width: 200px;
+        padding: 0.5em 0.7em;
+        bottom: 5%;
+    }
+
+    .dw-title  { font-size: 0.75em; }
+    .dw-status { font-size: 0.65em; }
+    .boxshot   { width: 32px; height: 44px; }
+    .download-gif img { width: 28px; }
+
+    /* FAQ */
+    .faq-section { padding: 3em 1.5em; }
+    .faq-title   { font-size: 2em; }
+    .faq-q       { font-size: 1em; padding: 1em 1.2em; }
+    .faq-a p     { font-size: 0.95em; padding: 1em 1.2em; }
+
+    /* Footer */
+    .footer {
+        padding: 2.5em 1.5em 2em 1.5em;
+    }
+
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 100%;
+        gap: 0.8em 0;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — SMALL MOBILE  (max 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+    .unlimated { font-size: 1.55em; }
+
+    .feature-text h2 { font-size: 1.6em; }
+
+    .faq-title { font-size: 1.6em; }
+
+    .footer-links { grid-template-columns: repeat(2, 1fr); }
+
+    .trending-row { margin: 0.5em 0.5em 1.5em 0.5em; }
+
+    .poster-card {
+        min-width: 110px;
+        height: 160px;
+    }
+
+    .rank-num { font-size: 3.5em; }
+}
